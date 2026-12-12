@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solutions and Services | Enterprise & Government IT</title>
+  <meta name="description" content="Solutions and Services provides agile, sustainable Enterprise Storage, Network Infrastructure, Data Protection, Compute, and IT Consulting for Government and Private Organizations." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Fraunces (Warm Editorial + Modern Tech) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- AOS (Animate On Scroll) CSS CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Swiper.js CSS CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    /* =========================================
+       1. DESIGN SYSTEM & CSS VARIABLES
+       Vibe: Warm & Trustworthy (Earth Tones, Soft Curves)
+    ========================================= */
+    :root {
+      --bg-primary: #FAF7F2;        /* Warm Alabaster */
+      --bg-secondary: #F2ECE1;      /* Soft Sand */
+      --bg-card: #FFFFFF;           /* Crisp Warm White */
+      --primary-green: #1E463A;     /* Deep Forest Green */
+      --primary-green-light: #2D6353;
+      --accent-terracotta: #C86D44; /* Warm Earth Terracotta */
+      --accent-amber: #D99B43;      /* Golden Harvest Amber */
+      --sage-tint: #E3EBE6;         /* Soft Sage Highlight */
+      --text-dark: #1F2622;         /* Deep Charcoal-Moss */
+      --text-muted: #55615B;        /* Muted Slate-Olive */
+      --border-soft: rgba(30, 70, 58, 0.12);
+      --shadow-sm: 0 6px 20px rgba(30, 70, 58, 0.06);
+      --shadow-md: 0 14px 36px rgba(30, 70, 58, 0.10);
+      --shadow-lg: 0 24px 48px rgba(30, 70, 58, 0.14);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .serif-heading {
+      font-family: 'Fraunces', serif;
+      color: var(--primary-green);
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-padding {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--sage-tint);
+      color: var(--primary-green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.45rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3.75rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    /* Subtle Interactive Cursor Spotlight */
+    #cursor-spotlight {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 109, 68, 0.07) 0%, rgba(30, 70, 58, 0.03) 45%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    /* =========================================
+       2. NAVIGATION BAR
+    ========================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 16px rgba(30, 70, 58, 0.22);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--primary-green);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terracotta);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.85rem;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      position: relative;
+      padding: 0.3rem 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2.5px;
+      background: var(--accent-terracotta);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary-green);
+    }
+
+    .nav-links a.active::after,
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--primary-green);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(30, 70, 58, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-green-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(30, 70, 58, 0.3);
+    }
+
+    .btn-accent {
+      background: var(--accent-terracotta);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(200, 109, 68, 0.26);
+    }
+
+    .btn-accent:hover {
+      background: #b55d36;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-green);
+      border: 2px solid var(--primary-green);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-green);
+      color: #fff;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--primary-green);
+      cursor: pointer;
+    }
+
+    /* =========================================
+       3. HERO SECTION (With Ambient Orbs & Typewriter)
+    ========================================= */
+    .hero {
+      position: relative;
+      padding: 5.5rem 0 6.5rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    }
+
+    /* CSS Ambient Floating Organic Shapes */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: rgba(200, 109, 68, 0.14);
+      top: -80px;
+      right: -60px;
+    }
+
+    .orb-2 {
+      width: 340px;
+      height: 340px;
+      background: rgba(30, 70, 58, 0.12);
+      bottom: -60px;
+      left: -80px;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 25px) scale(1.08); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      padding: 0.5rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-green);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-pill i {
+      color: var(--accent-terracotta);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.6vw, 3.65rem);
+      margin-bottom: 1.25rem;
+      color: var(--primary-green);
+    }
+
+    .typewriter-wrapper {
+      display: block;
+      color: var(--accent-terracotta);
+      min-height: 1.25em;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 3px;
+      background-color: var(--accent-terracotta);
+      margin-left: 3px;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-lead {
+      font-size: 1.14rem;
+      color: var(--text-muted);
+      margin-bottom: 2.1rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-green);
+    }
+
+    .hero-trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-trust-strip i {
+      color: var(--accent-terracotta);
+    }
+
+    /* Hero Visual Card */
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-soft);
+      position: relative;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-green);
+      background: var(--sage-tint);
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+    }
+
+    .status-dot::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #279B61;
+    }
+
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.95rem 1.1rem;
+      background: var(--bg-primary);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .pillar-item:hover {
+      transform: translateX(6px);
+      background: var(--sage-tint);
+    }
+
+    .pillar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--accent-terracotta);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-item strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--primary-green);
+    }
+
+    .pillar-item small {
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+
+    /* =========================================
+       4. ABOUT SECTION (Owner Story & Mission)
+    ========================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .founder-frame {
+      position: relative;
+      background: linear-gradient(145deg, var(--primary-green), #2E6454);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem 2.25rem;
+      color: #fff;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .founder-frame::before {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(217, 155, 67, 0.16);
+      top: -60px;
+      right: -60px;
+    }
+
+    .founder-avatar-placeholder {
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-family: 'Fraunces', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .founder-frame h3 {
+      color: #fff;
+      font-size: 1.65rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .founder-role {
+      color: var(--accent-amber);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .founder-quote {
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
+      border-left: 3px solid var(--accent-terracotta);
+      padding-left: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .about-content h2 {
+      font-size: clamp(1.95rem, 3.5vw, 2.6rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+      font-size: 1.04rem;
+    }
+
+    .mission-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .mission-box {
+      background: var(--bg-secondary);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent-terracotta);
+    }
+
+    .mission-box h4 {
+      color: var(--primary-green);
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mission-box p {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    /* =========================================
+       5. SERVICES SECTION (5 Interactive Cards)
+    ========================================= */
+    .services-section {
+      background-color: var(--bg-secondary);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 2.25rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent-terracotta);
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: var(--sage-tint);
+      color: var(--primary-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--primary-green);
+      color: #fff;
+      transform: rotate(-4deg) scale(1.05);
+    }
+
+    .service-card h3 {
+      font-size: 1.38rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .service-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      background: var(--bg-primary);
+      color: var(--primary-green);
+    }
+
+    /* =========================================
+       6. WHY US SECTION (Counters + 3 Differentiators)
+    ========================================= */
+    .stats-banner {
+      background: var(--primary-green);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      color: #fff;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+      margin-bottom: 4rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-item .stat-number {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 4vw, 3.1rem);
+      font-weight: 700;
+      color: var(--accent-amber);
+      display: block;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 500;
+    }
+
+    .edge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2rem;
+    }
+
+    .edge-card {
+      background: var(--bg-card);
+      padding: 2.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .edge-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .edge-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(200, 109, 68, 0.14);
+      color: var(--accent-terracotta);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .edge-card h3 {
+      font-size: 1.32rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .edge-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* =========================================
+       7. TESTIMONIALS SECTION (Swiper.js Carousel)
+    ========================================= */
+    .testimonials-section {
+      background: var(--bg-secondary);
+    }
+
+    .swiper {
+      padding: 1rem 0.5rem 3.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quote-icon {
+      font-size: 2rem;
+      color: var(--accent-terracotta);
+      opacity: 0.45;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      margin-bottom: 1.75rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 1.15rem;
+    }
+
+    .author-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--sage-tint);
+      color: var(--primary-green);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .author-info strong {
+      display: block;
+      color: var(--primary-green);
+      font-size: 0.98rem;
+    }
+
+    .author-info span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .swiper-pagination-bullet-active {
+      background: var(--primary-green) !important;
+    }
+
+    /* =========================================
+       8. GALLERY / SOLUTION SHOWCASE (JS Lightbox)
+    ========================================= */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .showcase-item {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .showcase-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .showcase-thumb {
+      height: 190px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      position: relative;
+    }
+
+    .thumb-1 { background: linear-gradient(135deg, #1E463A, #336E5C); }
+    .thumb-2 { background: linear-gradient(135deg, #9C4E2C, #C86D44); }
+    .thumb-3 { background: linear-gradient(135deg, #2C4A3E, #547A68); }
+    .thumb-4 { background: linear-gradient(135deg, #6E522B, #B58238); }
+
+    .showcase-thumb i {
+      font-size: 2.25rem;
+      opacity: 0.9;
+    }
+
+    .showcase-category {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      align-self: flex-start;
+    }
+
+    .showcase-body {
+      padding: 1.5rem;
+    }
+
+    .showcase-body h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .showcase-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .showcase-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-terracotta);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 32, 27, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1.5rem;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-content {
+      background: var(--bg-card);
+      max-width: 620px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-secondary);
+      color: var(--primary-green);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .lightbox-badge {
+      display: inline-block;
+      background: var(--sage-tint);
+      color: var(--primary-green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      margin-bottom: 0.9rem;
+    }
+
+    .lightbox-content h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .lightbox-content p {
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .lightbox-outcomes {
+      background: var(--bg-primary);
+      padding: 1.25rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.5rem;
+    }
+
+    .lightbox-outcomes strong {
+      display: block;
+      color: var(--primary-green);
+      margin-bottom: 0.5rem;
+    }
+
+    .lightbox-outcomes li {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lightbox-outcomes i {
+      color: var(--accent-terracotta);
+    }
+
+    /* =========================================
+       9. CONTACT SECTION
+    ========================================= */
+    .contact-section {
+      background: var(--bg-secondary);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--primary-green);
+      color: #fff;
+      padding: 2.75rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .contact-info-card h3 {
+      color: #fff;
+      font-size: 1.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info-card > p {
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 2rem;
+    }
+
+    .contact-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-detail-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--accent-amber);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .contact-detail-item span,
+    .contact-detail-item a {
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .contact-form-card {
+      background: var(--bg-card);
+      padding: 2.75rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--primary-green);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-primary);
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-green);
+      background: #fff;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    /* =========================================
+       10. FOOTER
+    ========================================= */
+    footer {
+      background: #16332A;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand h4 {
+      font-family: 'Fraunces', serif;
+      color: #fff;
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.94rem;
+      max-width: 380px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .footer-col h5 {
+      color: var(--accent-amber);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-col ul a {
+      font-size: 0.94rem;
+      transition: var(--transition);
+    }
+
+    .footer-col ul a:hover {
+      color: var(--accent-amber);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* =========================================
+       11. RESPONSIVE MEDIA QUERIES
+    ========================================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: var(--bg-primary);
+        flex-direction: column;
+        padding: 2rem;
+        border-bottom: 1px solid var(--border-soft);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-130%);
+        transition: transform 0.35s ease;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .mission-highlights,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor Spotlight -->
+  <div id="cursor-spotlight"></div>
+
+  <!-- =========================================
+       NAVIGATION
+  ========================================= -->
+  <header>
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        <div class="brand-icon">
+          <i class="fa-solid fa-server"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Solutions and Services</span>
+          <span class="brand-sub">Government & Enterprise IT</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">Our Story</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#why-us" class="nav-link">Why Us</a></li>
+          <li><a href="#showcase" class="nav-link">Showcase</a></li>
+          <li><a href="#contact" class="btn btn-primary" style="padding: 0.65rem 1.4rem; color: #fff;">Request Consultation</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================
+       1. HERO SECTION
+  ========================================= -->
+  <section id="home" class="hero">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <div class="container hero-grid">
+      <div data-aos="fade-up">
+        <div class="hero-pill">
+          <i class="fa-solid fa-leaf"></i>
+          <span>Agile • Sustainable • Community-Driven IT</span>
+        </div>
+
+        <h1>
+          Modernizing Infrastructure for
+          <span class="typewriter-wrapper">
+            <span id="typewriter-text"></span><span class="cursor-blink">|</span>
+          </span>
+        </h1>
+
+        <p class="hero-lead">
+          Led by CEO <strong>William Harris</strong>, Solutions and Services partners with government agencies and privately held enterprises to architect resilient IT systems that boost efficiency, grow revenue, and create meaningful local employment.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-accent">
+            <i class="fa-solid fa-handshake"></i> Schedule a Consultation
+          </a>
+          <a href="#services" class="btn btn-outline">
+            Explore Our Solutions
+          </a>
+        </div>
+
+        <div class="hero-trust-strip">
+          <span><i class="fa-solid fa-building-columns"></i> Government & Public Sector Ready</span>
+          <span><i class="fa-solid fa-briefcase"></i> Private Enterprise Partners</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-aos="fade-left" data-aos-delay="150">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div>
+              <strong style="color: var(--primary-green); font-size: 1.05rem;">Core Architecture Pillars</strong>
+              <p style="font-size: 0.82rem; color: var(--text-muted);">Tailored for Mission-Critical Delivery</p>
+            </div>
+            <span class="status-dot">Agile Ready</span>
+          </div>
+
+          <div class="pillar-list">
+            <div class="pillar-item">
+              <div class="pillar-icon"><i class="fa-solid fa-database"></i></div>
+              <div>
+                <strong>Enterprise Storage & Compute</strong>
+                <small>High-availability architectures engineered for scale</small>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon"><i class="fa-solid fa-network-wired"></i></div>
+              <div>
+                <strong>Network Infrastructure</strong>
+                <small>Secure, low-latency connectivity across sites</small>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div>
+                <strong>Data Protection & Consulting</strong>
+                <small>Business continuity paired with strategic guidance</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       2. ABOUT SECTION (Owner Story & Mission)
+  ========================================= -->
+  <section id="about" class="section-padding">
+    <div class="container about-grid">
+      <div class="founder-frame" data-aos="fade-right">
+        <!-- Personal Photo Placeholder (Replace inner initials with <img> when ready) -->
+        <div class="founder-avatar-placeholder" title="William Harris - CEO & Owner">
+          WH
+        </div>
+        <h3>William Harris</h3>
+        <span class="founder-role">Founder, CEO & Owner</span>
+        <p style="color: rgba(255,255,255,0.88); font-size: 0.96rem;">
+          Dedicated to bridging enterprise-grade technology strategy with real-world economic opportunity for both clients and the surrounding community.
+        </p>
+        <blockquote class="founder-quote">
+          "True success isn't just measured in system uptime—it's measured in the value our clients realize and the jobs we create right here in our community."
+        </blockquote>
+      </div>
+
+      <div class="about-content" data-aos="fade-left">
+        <span class="section-badge"><i class="fa-solid fa-seedling"></i> Our Origin & Mission</span>
+        <h2>Technology That Elevates Business and Empowers Communities</h2>
+        <p>
+          <strong>Solutions and Services</strong> was founded with a dual purpose: to solve complex operational challenges that drive efficiency, enterprise value, and revenue—while serving as a sustainable engine of employment for members of our community.
+        </p>
+        <p>
+          Whether supporting a municipal or federal agency or modernizing a privately held company, we reject rigid, one-size-fits-all vendor playbooks. Instead, we listen closely, adapt rapidly, and bring diverse perspectives and eco-conscious practices to every deployment.
+        </p>
+
+        <div class="mission-highlights">
+          <div class="mission-box">
+            <h4><i class="fa-solid fa-chart-line"></i> Realized Client Value</h4>
+            <p>Every architecture is built to reduce bottlenecks, optimize spend, and accelerate measurable ROI.</p>
+          </div>
+          <div class="mission-box">
+            <h4><i class="fa-solid fa-people-group"></i> Community Impact</h4>
+            <p>Project wins directly fuel local talent development, mentorship, and career pathways in IT.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       3. SERVICES SECTION
+  ========================================= -->
+  <section id="services" class="section-padding services-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge"><i class="fa-solid fa-layer-group"></i> What We Deliver</span>
+        <h2>End-to-End Infrastructure & Advisory Solutions</h2>
+        <p>
+          Engineered for reliability, scalability, and sustainability across government agencies and private-sector organizations.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card" data-aos="fade-up" data-aos-delay="50">
+          <div>
+            <div class="service-icon"><i class="fa-solid fa-hard-drive"></i></div>
+            <h3>Enterprise Storage</h3>
+            <p>
+              High-performance, scalable storage platforms designed to manage exponential data growth while lowering power consumption and physical footprint.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="service-tag">SAN / NAS</span>
+            <span class="service-tag">Flash & Hybrid</span>
+            <span class="service-tag">Lifecycle Optimization</span>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+          <div>
+            <div class="service-icon"><i class="fa-solid fa-diagram-project"></i></div>
+            <h3>Network Infrastructure</h3>
+            <p>
+              Resilient, high-throughput wired and wireless architectures engineered for seamless agency collaboration, zero-trust segmentation, and peak uptime.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="service-tag">Core Switching</span>
+            <span class="service-tag">SD-WAN</span>
+            <span class="service-tag">Zero-Trust Ready</span>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card" data-aos="fade-up" data-aos-delay="150">
+          <div>
+            <div class="service-icon"><i class="fa-solid fa-shield-virus"></i></div>
+            <h3>Data Protection</h3>
+            <p>
+              Comprehensive backup, immutable recovery, and disaster resilience frameworks that safeguard critical government and corporate assets against disruption.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="service-tag">Immutable Backups</span>
+            <span class="service-tag">Disaster Recovery</span>
+            <span class="service-tag">Compliance</span>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+          <div>
+            <div class="service-icon"><i class="fa-solid fa-microchip"></i></div>
+            <h3>Enterprise Compute</h3>
+            <p>
+              Right-sized server, virtualization, and hybrid-cloud compute environments optimized for demanding workloads and energy-efficient operations.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="service-tag">Virtualization</span>
+            <span class="service-tag">Hybrid Cloud</span>
+            <span class="service-tag">Green Compute</span>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card" data-aos="fade-up" data-aos-delay="250">
+          <div>
+            <div class="service-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+            <h3>IT Consulting Services</h3>
+            <p>
+              Hands-on strategic advisory, procurement alignment, and modernization roadmaps tailored to turn your technology investments into bottom-line results.
+            </p>
+          </div>
+          <div class="service-tags">
+            <span class="service-tag">IT Strategy</span>
+            <span class="service-tag">Gov & Enterprise</span>
+            <span class="service-tag">ROI Roadmaps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       4. WHY US SECTION (Counters + 3 Differentiators)
+  ========================================= -->
+  <section id="why-us" class="section-padding">
+    <div class="container">
+      <!-- Animated Stat Counters -->
+      <div class="stats-banner" data-aos="zoom-in">
+        <div class="stat-item">
+          <span class="stat-number" data-target="100" data-suffix="%">0%</span>
+          <span class="stat-label">Client-Aligned Agility</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="5" data-suffix=" Core">0</span>
+          <span class="stat-label">Integrated IT Disciplines</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="2" data-suffix="x">0x</span>
+          <span class="stat-label">Focus: ROI + Community Impact</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="360" data-suffix="°">0°</span>
+          <span class="stat-label">Sustainable Lifecycle Thinking</span>
+        </div>
+      </div>
+
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge"><i class="fa-solid fa-award"></i> The Solutions and Services Advantage</span>
+        <h2>Why Organizations Partner With Us</h2>
+        <p>
+          We combine enterprise technical rigor with human adaptability, fresh thinking, and environmental stewardship.
+        </p>
+      </div>
+
+      <div class="edge-grid">
+        <div class="edge-card" data-aos="fade-up" data-aos-delay="50">
+          <div class="edge-icon"><i class="fa-solid fa-arrows-spin"></i></div>
+          <h3>True Operational Agility</h3>
+          <p>
+            No bureaucratic red tape. We pivot seamlessly around your timelines, procurement rules, and evolving project goals to ensure you realize the exact value you set out to achieve.
+          </p>
+        </div>
+
+        <div class="edge-card" data-aos="fade-up" data-aos-delay="120">
+          <div class="edge-icon"><i class="fa-solid fa-lightbulb"></i></div>
+          <h3>Diversity of Thought</h3>
+          <p>
+            Complex infrastructure challenges require fresh eyes. Our varied backgrounds spark creative, practical architectures that conventional contractors often overlook.
+          </p>
+        </div>
+
+        <div class="edge-card" data-aos="fade-up" data-aos-delay="190">
+          <div class="edge-icon"><i class="fa-solid fa-earth-americas"></i></div>
+          <h3>Built-In Sustainability</h3>
+          <p>
+            From energy-efficient storage and compute hardware to responsible lifecycle planning, sustainability is woven into every solution we design and deliver.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       5. TESTIMONIALS SECTION (Swiper.js Carousel)
+  ========================================= -->
+  <section id="testimonials" class="section-padding testimonials-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge"><i class="fa-solid fa-comments"></i> Client & Community Impact</span>
+        <h2>Trusted by Leaders Who Value Results</h2>
+        <p>
+          Stories of operational efficiency, realized project value, and positive community outcomes.
+        </p>
+      </div>
+
+      <div class="swiper testimonialSwiper" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide">
+            <div class="testimonial-card">
+              <div>
+                <i class="fa-solid fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">
+                  "Solutions and Services brought unmatched agility to our storage and data protection overhaul. William and his team listened to our operational constraints and delivered measurable cost and energy savings from day one."
+                </p>
+              </div>
+              <div class="testimonial-author">
+                <div class="author-badge">IT</div>
+                <div class="author-info">
+                  <strong>Director of Information Technology</strong>
+                  <span>Public Sector Agency Partner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide">
+            <div class="testimonial-card">
+              <div>
+                <i class="fa-solid fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">
+                  "What sets Solutions and Services apart is how deeply they invest in outcomes. They didn't just sell us compute and network gear—they partnered with us until every milestone translated into real business efficiency and revenue capacity."
+                </p>
+              </div>
+              <div class="testimonial-author">
+                <div class="author-badge">VP</div>
+                <div class="author-info">
+                  <strong>VP of Infrastructure Operations</strong>
+                  <span>Privately Held Enterprise</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide">
+            <div class="testimonial-card">
+              <div>
+                <i class="fa-solid fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">
+                  "Partnering with a firm that pairs top-tier technical innovation with sustainability and local job creation made our vendor selection effortless. Their diverse perspective solved a bottleneck we'd wrestled with for months."
+                </p>
+              </div>
+              <div class="testimonial-author">
+                <div class="author-badge">PO</div>
+                <div class="author-info">
+                  <strong>Procurement & Program Lead</strong>
+                  <span>Regional Infrastructure Initiative</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       6. GALLERY / SOLUTION SHOWCASE (JS Lightbox)
+  ========================================= -->
+  <section id="showcase" class="section-padding">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge"><i class="fa-solid fa-grid-2"></i> Solution Blueprints</span>
+        <h2>Impact in Action</h2>
+        <p>
+          Click any solution blueprint below to explore how we turn infrastructure investments into realized value.
+        </p>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="showcase-item" data-aos="fade-up" data-aos-delay="50"
+             onclick="openLightbox(
+               'Enterprise Storage & Sustainability',
+               'Green High-Density Storage Modernization',
+               'We help government departments and growing enterprises consolidate legacy storage arrays into modern, energy-efficient architectures that slash power overhead while accelerating data access.',
+               ['Reduced data center power and cooling footprint', 'Seamless migration with zero operational downtime', 'Clear multi-year TCO and ROI realization']
+             )">
+          <div class="showcase-thumb thumb-1">
+            <span class="showcase-category">Storage & Green IT</span>
+            <i class="fa-solid fa-server"></i>
+          </div>
+          <div class="showcase-body">
+            <h3>Green Storage Modernization</h3>
+            <p>Consolidating legacy arrays into high-efficiency, sustainable storage platforms.</p>
+            <span class="showcase-link">View Blueprint <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <div class="showcase-item" data-aos="fade-up" data-aos-delay="100"
+             onclick="openLightbox(
+               'Data Protection & Resilience',
+               'Mission-Critical Continuity & Ransomware Defense',
+               'Protecting vital public records and proprietary corporate data through air-gapped, immutable backup architectures and rapid recovery workflows.',
+               ['Immutable backup protection against cyber threats', 'Tested, rapid Recovery Time Objectives (RTO)', 'Aligned with government & industry compliance standards']
+             )">
+          <div class="showcase-thumb thumb-2">
+            <span class="showcase-category">Data Protection</span>
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="showcase-body">
+            <h3>Immutable Data Resilience</h3>
+            <p>Safeguarding government and private enterprise assets with rapid recovery.</p>
+            <span class="showcase-link">View Blueprint <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <div class="showcase-item" data-aos="fade-up" data-aos-delay="150"
+             onclick="openLightbox(
+               'Network & Compute',
+               'Agile Hybrid Compute & Campus Networking',
+               'Designing flexible compute clusters and high-speed network backbones that adapt smoothly as agency mandates or commercial demands scale.',
+               ['High-availability compute engineered for peak loads', 'Segmented, resilient multi-site network fabric', 'Agile deployment tailored to client schedules']
+             )">
+          <div class="showcase-thumb thumb-3">
+            <span class="showcase-category">Network & Compute</span>
+            <i class="fa-solid fa-network-wired"></i>
+          </div>
+          <div class="showcase-body">
+            <h3>Agile Hybrid Compute Fabric</h3>
+            <p>Scalable compute and secure network infrastructure built for growth.</p>
+            <span class="showcase-link">View Blueprint <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <div class="showcase-item" data-aos="fade-up" data-aos-delay="200"
+             onclick="openLightbox(
+               'Advisory & Community Impact',
+               'Value-Driven IT Consulting & Workforce Pathway',
+               'Every consulting engagement is structured to maximize client return on investment while creating hands-on technical career opportunities in our local community.',
+               ['Executive IT roadmaps tied directly to revenue & efficiency', 'Diverse, innovative problem-solving workshops', 'Direct reinvestment into community IT employment']
+             )">
+          <div class="showcase-thumb thumb-4">
+            <span class="showcase-category">Consulting & Impact</span>
+            <i class="fa-solid fa-people-carry-box"></i>
+          </div>
+          <div class="showcase-body">
+            <h3>Value & Community Advisory</h3>
+            <p>Strategic consulting that aligns enterprise ROI with local job creation.</p>
+            <span class="showcase-link">View Blueprint <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightboxOutside(event)">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="lightbox-badge" id="lb-category">Category</span>
+      <h3 id="lb-title">Title</h3>
+      <p id="lb-desc">Description</p>
+      <div class="lightbox-outcomes">
+        <strong>Key Delivered Outcomes:</strong>
+        <ul id="lb-list"></ul>
+      </div>
+      <a href="#contact" class="btn btn-primary" onclick="closeLightbox()">
+        Discuss This Solution <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================
+       7. CONTACT SECTION
+  ========================================= -->
+  <section id="contact" class="section-padding contact-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge"><i class="fa-solid fa-envelope-open-text"></i> Start a Conversation</span>
+        <h2>Let’s Build Sustainable Value Together</h2>
+        <p>
+          Ready to modernize your infrastructure, streamline procurement, or discuss an upcoming government or enterprise initiative? Reach out directly below.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Direct Contact & Address Card -->
+        <div class="contact-info-card" data-aos="fade-right">
+          <h3>Direct Contact</h3>
+          <p>
+            Connect directly with CEO <strong>William Harris</strong> and the Solutions and Services team.
+          </p>
+
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon"><i class="fa-solid fa-building"></i></div>
+            <div>
+              <strong>Company</strong>
+              <span>Solutions and Services</span>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <strong>Direct Business Address</strong>
+              <!-- Replace placeholder below with your exact street/city/ZIP address -->
+              <span>[Your Street Address, Suite #]<br />[City, State, ZIP Code]</span>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <strong>Direct Email</strong>
+              <!-- Replace placeholder email below -->
+              <a href="mailto:info@solutionsandservices.example">info@solutionsandservices.example</a>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-detail-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <div>
+              <strong>Sectors Served</strong>
+              <span>Federal, State & Local Government • Privately Held Companies</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static Form (Mailto / Formspree Ready) -->
+        <div class="contact-form-card" data-aos="fade-left">
+          <form id="contact-form" onsubmit="handleStaticForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name *</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Jane Doe" required />
+              </div>
+              <div class="form-group">
+                <label for="org">Organization / Agency *</label>
+                <input type="text" id="org" name="org" class="form-control" placeholder="Company or Agency Name" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Work Email *</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="jane@organization.com" required />
+              </div>
+              <div class="form-group">
+                <label for="service">Primary Area of Interest</label>
+                <select id="service" name="service" class="form-control">
+                  <option value="Enterprise Storage">Enterprise Storage</option>
+                  <option value="Network Infrastructure">Network Infrastructure</option>
+                  <option value="Data Protection">Data Protection</option>
+                  <option value="Compute">Enterprise Compute</option>
+                  <option value="IT Consulting Services">IT Consulting Services</option>
+                  <option value="Multi-Solution / RFP">Multi-Solution / RFP Inquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Goals & Timeline *</label>
+              <textarea id="message" name="message" rows="4" class="form-control" placeholder="Tell us about the business problem you're solving or the project you're initiating..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-accent" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Send Direct Inquiry
+            </button>
+            <p class="form-note">
+              Opens your default email client pre-addressed to our team—zero third-party tracking.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       8. FOOTER
+  ========================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Solutions and Services</h4>
+          <p>
+            Agile, sustainable Enterprise Storage, Network Infrastructure, Data Protection, Compute, and IT Consulting—driving client ROI and community employment.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Our Story & Mission</a></li>
+            <li><a href="#services">IT Services</a></li>
+            <li><a href="#why-us">Why Partner With Us</a></li>
+            <li><a href="#showcase">Solution Blueprints</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Core Solutions</h5>
+          <ul>
+            <li><a href="#services">Enterprise Storage</a></li>
+            <li><a href="#services">Network Infrastructure</a></li>
+            <li><a href="#services">Data Protection</a></li>
+            <li><a href="#services">Enterprise Compute</a></li>
+            <li><a href="#services">IT Consulting Services</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year"></span> Solutions and Services. All rights reserved.</span>
+        <span>Led by William Harris, CEO & Owner</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       CDN SCRIPTS & VANILLA JS INTERACTIVITY
+  ========================================= -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    // 1. Initialize AOS (Scroll Animations)
+    AOS.init({
+      duration: 750,
+      once: true,
+      offset: 60
+    });
+
+    // 2. Dynamic Copyright Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 3. Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      const icon = mobileToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        const icon = mobileToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-xmark');
+      });
+    });
+
+    // 4. Smooth-Scroll Active Navigation Highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 130;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === `#${current}`) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // 5. Vanilla JS Typewriter Effect
+    const phrases = [
+      'Government Agencies.',
+      'Private Enterprises.',
+      'Sustainable Growth.',
+      'Community Opportunity.'
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typewriterEl = document.getElementById('typewriter-text');
+
+    function typeEffect() {
+      const currentPhrase = phrases[phraseIndex];
+      if (isDeleting) {
+        typewriterEl.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typewriterEl.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 45 : 85;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        speed = 1900;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        speed = 350;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // 6. Animated Counters on Scroll
+    const counters = document.querySelectorAll('.stat-number');
+    let countersStarted = false;
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const suffix = counter.getAttribute('data-suffix') || '';
+            const duration = 1600;
+            const stepTime = Math.max(Math.floor(duration / target), 25);
+            let current = 0;
+
+            const timer = setInterval(() => {
+              current += Math.ceil(target / 40);
+              if (current >= target) {
+                counter.textContent = target + suffix;
+                clearInterval(timer);
+              } else {
+                counter.textContent = current + suffix;
+              }
+            }, stepTime);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    const statsBanner = document.querySelector('.stats-banner');
+    if (statsBanner) counterObserver.observe(statsBanner);
+
+    // 7. Initialize Swiper.js Testimonials Carousel
+    new Swiper('.testimonialSwiper', {
+      slidesPerView: 1,
+      spaceBetween: 24,
+      loop: true,
+      autoplay: {
+        delay: 5500,
+        disableOnInteraction: false
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true
+      },
+      breakpoints: {
+        768: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 }
+      }
+    });
+
+    // 8. Lightbox Modal Functions
+    function openLightbox(category, title, desc, outcomes) {
+      document.getElementById('lb-category').textContent = category;
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-desc').textContent = desc;
+
+      const listEl = document.getElementById('lb-list');
+      listEl.innerHTML = '';
+      outcomes.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${item}</span>`;
+        listEl.appendChild(li);
+      });
+
+      document.getElementById('lightbox-modal').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('open');
+    }
+
+    function closeLightboxOutside(e) {
+      if (e.target.id === 'lightbox-modal') closeLightbox();
+    }
+
+    // 9. Static Form -> Mailto Handler (Zero Backend Needed)
+    function handleStaticForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const org = document.getElementById('org').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+
+      const recipient = 'info@solutionsandservices.example'; // Update with your exact email
+      const subject = encodeURIComponent(`IT Inquiry (${service}) — ${org}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nOrganization: ${org}\nEmail: ${email}\nArea of Interest: ${service}\n\nProject Details:\n${message}`
+      );
+
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    }
+
+    // 10. Subtle Cursor Spotlight
+    const spotlight = document.getElementById('cursor-spotlight');
+    window.addEventListener('mousemove', (e) => {
+      spotlight.style.left = e.clientX + 'px';
+      spotlight.style.top = e.clientY + 'px';
+    });
+  </script>
+</body>
+</html>
